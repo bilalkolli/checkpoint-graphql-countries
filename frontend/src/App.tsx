@@ -1,28 +1,17 @@
-import "./App.css";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-import { HomePage } from "./pages/Home";
-import { PageLayout } from "./components/Layout";
-import { ApolloClient, InMemoryCache, ApolloProvider } from "@apollo/client";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Home from "./pages/Home";
+import CountryDetails from "./pages/CountryDetails";
+import Layout from "./components/Layout";
 
-const client = new ApolloClient({
-  uri: "/api",
-  cache: new InMemoryCache(),
-  credentials: "same-origin",
-});
-
-function App() {
+export default function App() {
   return (
-    <ApolloProvider client={client}>
-      <BrowserRouter>
-        <Routes>
-          <Route Component={PageLayout}>
-            <Route path="/" Component={HomePage} />
-            <Route path="*" Component={() => <Navigate to="/" />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </ApolloProvider>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/country/:code" element={<CountryDetails />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
-
-export default App;
